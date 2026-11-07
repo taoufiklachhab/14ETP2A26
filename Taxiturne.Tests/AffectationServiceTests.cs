@@ -38,5 +38,53 @@ namespace Taxiturne.Tests
             Assert.Contains(erreurs, e => e.Contains("passagers"));
         }
 
+        [Fact]
+        public void ValiderAffectation_BagagesTropNombreux_RetourneErreur()
+        {
+            var categorie = new CategorieVehicule { Id = 1, BagagesMax = 4 };
+            var vehicule = new Vehicule { Categorie = categorie };
+            var chauffeur = new Chauffeur { EstDisponible = true, Vehicule = vehicule };
+            var course = new Course { Statut = StatutCourse.Demandee, NombreBagages = 5, CategorieDemandeeId = 1 };
+
+            var erreurs = _service.ValiderAffectation(course, chauffeur);
+            Assert.Contains(erreurs, e => e.Contains("bagages"));
+        }
+
+        [Fact]
+        public void ValiderAffectation_FauteuilRoulantSansRampe_RetourneErreur()
+        {
+            var categorie = new CategorieVehicule { Id = 1, PossedeRampe = false };
+            var vehicule = new Vehicule { Categorie = categorie };
+            var chauffeur = new Chauffeur { EstDisponible = true, Vehicule = vehicule };
+            var course = new Course { Statut = StatutCourse.Demandee, FauteuilRoulant = true, CategorieDemandeeId = 1 };
+
+            var erreurs = _service.ValiderAffectation(course, chauffeur);
+            Assert.Contains(erreurs, e => e.Contains("rampe"));
+        }
+
+        [Fact]
+        public void ValiderAffectation_AnimalNonAccepte_RetourneErreur()
+        {
+            var categorie = new CategorieVehicule { Id = 1 };
+            var vehicule = new Vehicule { Categorie = categorie, AccepteAnimaux = false };
+            var chauffeur = new Chauffeur { EstDisponible = true, Vehicule = vehicule };
+            var course = new Course { Statut = StatutCourse.Demandee, AnimalABord = true, CategorieDemandeeId = 1 };
+
+            var erreurs = _service.ValiderAffectation(course, chauffeur);
+            Assert.Contains(erreurs, e => e.Contains("animaux"));
+        }
+
+        [Fact]
+        public void ValiderAffectation_SiegeEnfantManquant_RetourneErreur()
+        {
+            var categorie = new CategorieVehicule { Id = 1 };
+            var vehicule = new Vehicule { Categorie = categorie, PossedeSiegeEnfant = false };
+            var chauffeur = new Chauffeur { EstDisponible = true, Vehicule = vehicule };
+            var course = new Course { Statut = StatutCourse.Demandee, SiegeEnfantRequis = true, CategorieDemandeeId = 1 };
+
+            var erreurs = _service.ValiderAffectation(course, chauffeur);
+            Assert.Contains(erreurs, e => e.Contains("siège"));
+        }
+
     }
 }
