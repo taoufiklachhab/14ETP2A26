@@ -14,7 +14,7 @@ using Taxiturne.Utils.Services;
 
 namespace Taxiturne.ViewModel
 {
-    class ConnectUserViewModel : BaseViewModel
+    public class ConnectUserViewModel : BaseViewModel
     {
         private readonly IUserDAL _userDAL;
         private INavigationService _navigationService;
