@@ -37,6 +37,10 @@ namespace Taxiturne.Model
             {
                 equipements.Add("Animaux acceptés");
             }
+            if (Categorie.PossedeRampe)
+            {
+                equipements.Add("Rampe d'accès");
+            }
 
             return equipements;
         }

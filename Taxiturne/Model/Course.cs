@@ -3,6 +3,7 @@ namespace Taxiturne.Model
     public class Course
     {
         private const string AucuneExigence = "Aucune";
+        private const string FormatPriseEnCharge = "yyyy-MM-dd HH:mm";
 
         public int Id { get; set; }
 
@@ -35,6 +36,8 @@ namespace Taxiturne.Model
         public int? ChauffeurId { get; set; }
 
         public Chauffeur? Chauffeur { get; set; }
+
+        public string PriseEnChargeAffichee => DateHeurePriseEnCharge.ToString(FormatPriseEnCharge);
 
         public string ExigencesParticulieres
         {

@@ -40,6 +40,7 @@ namespace Taxiturne.ViewModel
                 _courseSelectionnee = value;
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(EstCourseSelectionnee));
+                OnPropertyChanged(nameof(AucuneCourseSelectionnee));
                 OnPropertyChanged(nameof(SelectionEstComplete));
                 AfficherChauffeursSelonFiltre();
             }
@@ -53,6 +54,7 @@ namespace Taxiturne.ViewModel
                 _chauffeurSelectionne = value;
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(EstChauffeurSelectionne));
+                OnPropertyChanged(nameof(AucunChauffeurSelectionne));
                 OnPropertyChanged(nameof(SelectionEstComplete));
             }
         }
@@ -70,6 +72,8 @@ namespace Taxiturne.ViewModel
 
         public bool EstCourseSelectionnee => CourseSelectionnee != null;
         public bool EstChauffeurSelectionne => ChauffeurSelectionne != null;
+        public bool AucuneCourseSelectionnee => !EstCourseSelectionnee;
+        public bool AucunChauffeurSelectionne => !EstChauffeurSelectionne;
         public bool SelectionEstComplete => EstCourseSelectionnee && EstChauffeurSelectionne;
         public bool AucuneCourseEnAttente => CoursesEnAttente.Count == 0;
         public bool AucunChauffeurAffichable => ChauffeursDisponibles.Count == 0;
