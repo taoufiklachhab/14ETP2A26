@@ -2,6 +2,9 @@ namespace Taxiturne.Model
 {
     public class Course
     {
+        private const string AucuneExigence = "Aucune";
+        private const string FormatPriseEnCharge = "yyyy-MM-dd HH:mm";
+
         public int Id { get; set; }
 
         public int ClientId { get; set; }
@@ -33,5 +36,36 @@ namespace Taxiturne.Model
         public int? ChauffeurId { get; set; }
 
         public Chauffeur? Chauffeur { get; set; }
+
+        public string PriseEnChargeAffichee => DateHeurePriseEnCharge.ToString(FormatPriseEnCharge);
+
+        public string ExigencesParticulieres
+        {
+            get
+            {
+                List<string> exigences = ListerExigences();
+                return exigences.Any() ? string.Join(", ", exigences) : AucuneExigence;
+            }
+        }
+
+        private List<string> ListerExigences()
+        {
+            List<string> exigences = new();
+
+            if (AnimalABord)
+            {
+                exigences.Add("Animal à bord");
+            }
+            if (SiegeEnfantRequis)
+            {
+                exigences.Add("Siège d'enfant");
+            }
+            if (FauteuilRoulant)
+            {
+                exigences.Add("Fauteuil roulant");
+            }
+
+            return exigences;
+        }
     }
 }

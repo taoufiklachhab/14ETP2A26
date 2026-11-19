@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Taxiturne"
         mc:Ignorable="d"
-        Title="Taxiturne" Height="600" Width="900">
+        Title="Taxiturne" Height="720" Width="1300">
 
     <Grid>
         <Grid.ColumnDefinitions>
@@ -17,6 +17,11 @@
                     Margin="10"
                     Height="25"
                     Command="{Binding NavigateToHomeViewCommand}"/>
+            <Button Content="Affectation des courses"
+                    Margin="10"
+                    Height="25"
+                    Command="{Binding NavigateToAffectationViewCommand}"
+                    Visibility="{Binding UserSessionService.IsUserConnected, Converter={StaticResource BoolToVisibilityConverter}}"/>
             <Button Content="Se déconnecter"
                     Margin="10"
                     Height="25"

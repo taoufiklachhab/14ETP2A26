@@ -13,5 +13,7 @@ namespace Taxiturne.Model
         public Vehicule Vehicule { get; set; } = null!;
 
         public bool EstDisponible { get; set; }
+
+        public string NomComplet => $"{Prenom} {Nom}";
     }
 }

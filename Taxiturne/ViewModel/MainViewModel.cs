@@ -28,6 +28,8 @@ namespace Taxiturne.ViewModel
         public ICommand NavigateToConnectUserViewCommand { get; set; }
         public ICommand NavigateToHomeViewCommand { get; set; }
 
+        public ICommand NavigateToAffectationViewCommand { get; }
+
         public ICommand DisconnectCommand { get; }
 
         private void Disconnect()
@@ -44,6 +46,9 @@ namespace Taxiturne.ViewModel
 
             NavigateToConnectUserViewCommand = new RelayCommand(() => NavigationService.NavigateTo<ConnectUserViewModel>());
             NavigateToHomeViewCommand = new RelayCommand(() => NavigationService.NavigateTo<HomeViewModel>());
+
+            NavigateToAffectationViewCommand = new RelayCommand(() => NavigationService.NavigateTo<AffectationViewModel>(), () => UserSessionService.IsUserConnected);
+
             DisconnectCommand = new RelayCommand(Disconnect, () => UserSessionService.IsUserConnected);
 
             NavigationService.NavigateTo<HomeViewModel>();

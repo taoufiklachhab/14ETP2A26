@@ -9,5 +9,7 @@ namespace Taxiturne.Model
         public string Nom { get; set; } = string.Empty;
 
         public string Telephone { get; set; } = string.Empty;
+
+        public string NomComplet => $"{Prenom} {Nom}";
     }
 }
