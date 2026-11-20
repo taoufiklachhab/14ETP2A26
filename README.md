@@ -2,6 +2,16 @@
 
 Taxiturne
 
+## Équipe et répartition des tâches
+
+- **Membre 1** : Hioni Blais Langlois
+  Connexion et gestion de session (View, ViewModel, Service, Tests).
+- **Membre 2** : Houssem Saiah
+  Sélection des courses et des chauffeurs (View, ViewModel, DAL).
+
+- **Membre 3** : Taoufik Lachhab
+  Validation et exécution de l'affectation (Service métier, Règles d'affaires, Tests, Interface d'affectation, Refactoring).
+
 ## Prérequis
 
 - SDK .NET 9 (voir `global.json`)

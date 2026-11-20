@@ -15,20 +15,20 @@ namespace Taxiturne
     public partial class App : Application
     {
         private readonly ServiceProvider _serviceProvider;
+
         public App()
         {
-            // Note à moi-même, mieux séparer en fonctions ici. 
-            var builder = new ConfigurationBuilder()
-                .SetBasePath(Directory.GetCurrentDirectory());
-            IConfiguration configuration = builder.Build();
+            var services = new ServiceCollection();
+            ConfigureServices(services);
+            _serviceProvider = services.BuildServiceProvider();
+        }
 
-            IServiceCollection services = new ServiceCollection();
-
+        private void ConfigureServices(IServiceCollection services)
+        {
             services.AddSingleton<MainWindow>(provider => new MainWindow
             {
                 DataContext = provider.GetRequiredService<MainViewModel>()
             });
-
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<HomeViewModel>();
             services.AddSingleton<ConnectUserViewModel>();
@@ -36,10 +36,11 @@ namespace Taxiturne
             services.AddSingleton<IUserDAL, UserDAL>();
             services.AddSingleton<ICourseDAL, CourseDAL>();
             services.AddSingleton<IChauffeurDAL, ChauffeurDAL>();
+
             services.AddSingleton<INavigationService, NavigationService>();
             services.AddSingleton<IUserSessionService, Service>();
             services.AddSingleton<IAffectationService, AffectationService>();
-            services.AddSingleton<MainViewModel>();
+
             services.AddSingleton<Func<Type, BaseViewModel>>(serviceProvider =>
             {
                 BaseViewModel ViewModelFactory(Type viewModelType)
@@ -50,8 +51,6 @@ namespace Taxiturne
             });
 
             services.AddDbContext<ApplicationDbContext>();
-
-            _serviceProvider = services.BuildServiceProvider();
         }
 
         protected override void OnStartup(StartupEventArgs e)
