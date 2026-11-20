@@ -4,17 +4,63 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Taxiturne.View"
+             xmlns:utils="clr-namespace:Taxiturne.Utils"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <StackPanel>
-            <Image Source="/Resources/taxiturne.png" Width="120" Height="120" Margin="10"/>
-            <Label Width="200" Margin="10">Nom d'utilisateur</Label>
-            <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Width="200" Margin="10"/>
-            <Label Width="200" Margin="10">Mot de passe</Label>
-            <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" Width="200" Margin="10"/>
-            <TextBlock Text="{Binding ErrorMessages, UpdateSourceTrigger=PropertyChanged}" Foreground="Red" HorizontalAlignment="Center" Margin="10"/>
-            <Button Content="Save" Command="{Binding ConnectCommand}" Width="200" Margin="10"/>
-        </StackPanel>
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Border Style="{StaticResource CardBorderStyle}"
+                Width="340"
+                Padding="24">
+            <StackPanel>
+                <Image Source="/Resources/taxiturne.png"
+                       Width="120"
+                       Height="120"
+                       Margin="0,0,0,16"
+                       HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Connexion"
+                           Style="{StaticResource PageTitleStyle}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,18"/>
+
+                <TextBlock Text="Nom d'utilisateur"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           FontWeight="SemiBold"
+                           FontSize="13"
+                           Margin="0,0,0,6"/>
+                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                         Background="{StaticResource SurfaceBrush}"
+                         Foreground="{StaticResource TextPrimaryBrush}"
+                         BorderBrush="{StaticResource BorderBrushLight}"
+                         Padding="8,6"
+                         FontSize="14"
+                         Margin="0,0,0,14"/>
+
+                <TextBlock Text="Mot de passe"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           FontWeight="SemiBold"
+                           FontSize="13"
+                           Margin="0,0,0,6"/>
+                <TextBox Text="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    Background="{StaticResource SurfaceBrush}"
+                    Foreground="{StaticResource TextPrimaryBrush}"
+                    BorderBrush="{StaticResource BorderBrushLight}"
+                    Padding="8,6"
+                    FontSize="14"
+                    Margin="0,0,0,12"/>
+
+                <TextBlock Text="{Binding ErrorMessages, UpdateSourceTrigger=PropertyChanged}"
+                           Foreground="#B91C1C"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           FontSize="13"
+                           Margin="0,2,0,12"/>
+
+                <Button Content="Se connecter"
+                        Command="{Binding ConnectCommand}"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        MinHeight="40"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </UserControl>

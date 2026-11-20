@@ -15,9 +15,7 @@
 
         <TextBlock Grid.Row="0" 
                    Text="{Binding WelcomeMessage}" 
-                   FontSize="24" 
-                   FontWeight="Bold" 
-                   Margin="0,0,0,20"/>
+                   Style="{StaticResource PageTitleStyle}"/>
 
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
@@ -25,48 +23,95 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <GroupBox Header="Courses en attente" Grid.Column="0" Margin="0,0,5,0">
+            <GroupBox Header="Courses en attente"
+                      Grid.Column="0"
+                      Margin="0,0,10,0"
+                      Padding="6"
+                      Background="{StaticResource SurfaceBrush}"
+                      BorderBrush="{StaticResource BorderBrushLight}"
+                      Foreground="{StaticResource TextPrimaryBrush}"
+                      FontWeight="SemiBold">
                 <ListBox ItemsSource="{Binding CoursesDemandees}" 
-                         SelectedItem="{Binding CourseSelectionnee}">
+                         SelectedItem="{Binding CourseSelectionnee}"
+                         Background="{StaticResource SurfaceBrush}"
+                         BorderThickness="0"
+                         FontWeight="Normal"
+                         HorizontalContentAlignment="Stretch">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <StackPanel Margin="5">
-                                <TextBlock Text="{Binding Client.Nom}" FontWeight="Bold" FontSize="14"/>
-                                <TextBlock Text="{Binding AdresseDestination}"/>
-                                <TextBlock Text="{Binding DateHeurePriseEnCharge, StringFormat='Heure : {0:HH:mm}'}"/>
-                                <TextBlock Text="{Binding CategorieDemandee.Nom, StringFormat='Catégorie : {0}'}" FontStyle="Italic"/>
-                            </StackPanel>
+                            <Border BorderBrush="{StaticResource BorderBrushLight}"
+                                    BorderThickness="0,0,0,1"
+                                    Padding="6,8">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Client.Nom}"
+                                               FontWeight="Bold"
+                                               FontSize="14"
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="{Binding AdresseDestination}"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,2,0,0"/>
+                                    <TextBlock Text="{Binding DateHeurePriseEnCharge, StringFormat='Heure : {0:HH:mm}'}"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,2,0,0"/>
+                                    <TextBlock Text="{Binding CategorieDemandee.Nom, StringFormat='Catégorie : {0}'}"
+                                               FontStyle="Italic"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Border>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
             </GroupBox>
 
-            <GroupBox Header="Chauffeurs disponibles" Grid.Column="1" Margin="5,0,0,0">
+            <GroupBox Header="Chauffeurs disponibles"
+                      Grid.Column="1"
+                      Margin="10,0,0,0"
+                      Padding="6"
+                      Background="{StaticResource SurfaceBrush}"
+                      BorderBrush="{StaticResource BorderBrushLight}"
+                      Foreground="{StaticResource TextPrimaryBrush}"
+                      FontWeight="SemiBold">
                 <ListBox ItemsSource="{Binding ChauffeursDisponibles}" 
-                         SelectedItem="{Binding ChauffeurSelectionne}">
+                         SelectedItem="{Binding ChauffeurSelectionne}"
+                         Background="{StaticResource SurfaceBrush}"
+                         BorderThickness="0"
+                         FontWeight="Normal"
+                         HorizontalContentAlignment="Stretch">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <StackPanel Margin="5">
-                                <TextBlock Text="{Binding Nom}" FontWeight="Bold" FontSize="14"/>
-                                <TextBlock Text="{Binding Vehicule.Immatriculation, StringFormat='Immatriculation : {0}'}"/>
-                                <TextBlock Text="{Binding Vehicule.Categorie.Nom, StringFormat='Catégorie : {0}'}" FontStyle="Italic"/>
-                            </StackPanel>
+                            <Border BorderBrush="{StaticResource BorderBrushLight}"
+                                    BorderThickness="0,0,0,1"
+                                    Padding="6,8">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Nom}"
+                                               FontWeight="Bold"
+                                               FontSize="14"
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="{Binding Vehicule.Immatriculation, StringFormat='Immatriculation : {0}'}"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,2,0,0"/>
+                                    <TextBlock Text="{Binding Vehicule.Categorie.Nom, StringFormat='Catégorie : {0}'}"
+                                               FontStyle="Italic"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Border>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
             </GroupBox>
         </Grid>
 
-        <StackPanel Grid.Row="2" Margin="0,20,0,0">
+        <StackPanel Grid.Row="2" Margin="0,18,0,0">
             <Button Content="Affecter la course" 
                     Command="{Binding AffecterCommand}" 
-                    Height="40" 
-                    FontSize="16" 
-                    FontWeight="Bold"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    MinHeight="40"
                     Margin="0,0,0,10"/>
 
             <TextBlock Text="{Binding MessageAffectation}" 
-                       Foreground="Red" 
+                       Foreground="#B91C1C" 
                        TextWrapping="Wrap" 
                        FontSize="14"/>
         </StackPanel>
