@@ -12,7 +12,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using Taxiturne.ViewModel;
 
 namespace Taxiturne.View
 {
@@ -24,14 +23,6 @@ namespace Taxiturne.View
         public ConnectView()
         {
             InitializeComponent();
-        }
-
-        private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
-        {
-            if (DataContext is ConnectUserViewModel viewModel)
-            {
-                viewModel.Password = PasswordBox.Password;
-            }
         }
     }
 }

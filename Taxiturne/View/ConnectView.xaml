@@ -7,20 +7,14 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="300">
-            
+        <StackPanel>
             <Image Source="/Resources/taxiturne.png" Width="120" Height="120" Margin="10"/>
-
-            <Label Content="Nom d'utilisateur" Margin="10,10,10,0"/>
-            <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Margin="10,0,10,10" Padding="5"/>
-            
-            <Label Content="Mot de passe" Margin="10,0,10,0"/>
-            <PasswordBox x:Name="PasswordBox" Margin="10,0,10,10" Padding="5" PasswordChanged="PasswordBox_PasswordChanged"/>
-            
-            <TextBlock Text="{Binding ErrorMessages}" Foreground="Red" TextWrapping="Wrap" Margin="10" HorizontalAlignment="Center"/>
-
-            <Button Content="Se connecter" Command="{Binding ConnectCommand}" Margin="10" Height="35" FontWeight="Bold"/>
-            
+            <Label Width="200" Margin="10">Nom d'utilisateur</Label>
+            <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Width="200" Margin="10"/>
+            <Label Width="200" Margin="10">Mot de passe</Label>
+            <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" Width="200" Margin="10"/>
+            <TextBlock Text="{Binding ErrorMessages, UpdateSourceTrigger=PropertyChanged}" Foreground="Red" HorizontalAlignment="Center" Margin="10"/>
+            <Button Content="Save" Command="{Binding ConnectCommand}" Width="200" Margin="10"/>
         </StackPanel>
     </Grid>
 </UserControl>
