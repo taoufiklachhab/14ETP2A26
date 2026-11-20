@@ -14,7 +14,7 @@ using Taxiturne.Utils.Services;
 
 namespace Taxiturne.ViewModel
 {
-    class ConnectUserViewModel : BaseViewModel
+    public class ConnectUserViewModel : BaseViewModel
     {
         private readonly IUserDAL _userDAL;
         private INavigationService _navigationService;
@@ -30,6 +30,7 @@ namespace Taxiturne.ViewModel
                 {
                     _username = value;
                     OnPropertyChanged(nameof(Username));
+                    ClearErrors(nameof(Password));
                     ValidateProperty(nameof(Username), value);
                 }
             }
@@ -64,7 +65,9 @@ namespace Taxiturne.ViewModel
         // Méthode pour gérer la connexion de l'utilisateur
         private void Connect()
         {
-            User? user = _userDAL.FindByUsernameAndPassword(Username, Password);
+            string cleanedUsername = Username?.Trim().ToLower() ?? string.Empty;
+
+            User? user = _userDAL.FindByUsernameAndPassword(cleanedUsername, Password);
             if (user != null)
             {
                 _userSessionService.ConnectedUser = user;
